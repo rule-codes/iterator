@@ -1,0 +1,8 @@
+description: "Iterator primitives for Swift — the codec-triple agent, witness, and attachable for single-pass iteration."
+topics:
+  - primitives
+  - iterator
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: atoms
