@@ -1,5 +1,5 @@
 import Iterator
-import Iterator_Test_Support
+import Testing
 
 private struct CountingIterator: Iterator::Iterator.`Protocol` {
     var n: Int
@@ -37,7 +37,7 @@ extension `Iteration Tests`.`Iteration supports closure sources type erasure and
     @Test
     func `closure-backed iterator yields then exhausts`() {
         var values = [1, 2, 3]
-        var iter = Iteration<Int, Never> {
+        var iter = Iterator.Witness<Int, Never> {
             guard !values.isEmpty else { return nil }
             return values.removeFirst()
         }
@@ -50,7 +50,7 @@ extension `Iteration Tests`.`Iteration supports closure sources type erasure and
 
     @Test
     func `empty closure-backed iterator yields nothing`() {
-        var iter = Iteration<Int, Never> { nil }
+        var iter = Iterator.Witness<Int, Never> { nil }
         #expect(iter.next() == nil)
         #expect(iter.next() == nil)
     }
@@ -60,7 +60,7 @@ extension `Iteration Tests`.`Iteration supports closure sources type erasure and
     @Test
     func `Type erased iteration wraps a copyable source iterator`() {
         let source = CountingIterator(upTo: 2)
-        var iter = Iteration(source)
+        var iter = Iterator.Witness(source)
 
         #expect(iter.next() == 2)
         #expect(iter.next() == 1)

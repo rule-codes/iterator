@@ -1,5 +1,5 @@
 extension Iterator {
-    public struct Flattened<Source: __IteratorChunkProtocol & ~Copyable & ~Escapable>: Iterating, ~Copyable, ~Escapable
+    public struct Flattened<Source: __IteratorChunkProtocol & ~Copyable & ~Escapable>: Iterator.`Protocol`, ~Copyable, ~Escapable
     where Source.Element: Copyable & Escapable {
         private var source: Source
         @_lifetime(copy source)

@@ -5,7 +5,7 @@
     public import Either
 
     extension Repetition where Bounds: Cardinal.Range {
-        public func forEach<I: Iterating & ~Copyable & ~Escapable>(
+        public func forEach<I: Iterator::Iterator.`Protocol` & ~Copyable & ~Escapable>(
             in input: inout Iterator.Buffered<I, I.Element, I.Failure>,
             _ yield: (consuming I.Element) -> Void
         ) throws(Either<Repetition<Bounds, Void>.Error, I.Failure>)

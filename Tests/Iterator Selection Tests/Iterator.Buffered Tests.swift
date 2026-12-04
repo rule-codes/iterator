@@ -11,7 +11,7 @@
     struct `Iterator::Iterator.Buffered Tests` {
         @Test
         func `a predicate retains the first rejected element`() throws {
-            var input = "123x".bufferedIterator()
+            var input = Iterator::Iterator.Buffered("123x")
             var selected = ""
             try Repetition((Cardinal.zero...), operation: Predicate<Character>({ $0.isNumber })).forEach(in: &input) {
                 selected.append($0)
@@ -23,7 +23,7 @@
 
         @Test
         func `up to retains the complete delimiter and through consumes it`() throws {
-            var input = "aaab!".bufferedIterator()
+            var input = Iterator::Iterator.Buffered("aaab!")
             var selected = ""
             try Search("aab").selecting(.start).forEach(in: &input) { selected.append($0) }
             #expect(selected == "a")
@@ -35,7 +35,7 @@
 
         @Test
         func `a missing delimiter preserves pending candidates`() {
-            var input = "abc-".bufferedIterator()
+            var input = Iterator::Iterator.Buffered("abc-")
             var selected = ""
             #expect(throws: Either<Search<String>.Error, Never>.left(.notFound)) {
                 try Search("--").selecting(.start).forEach(in: &input) { selected.append($0) }
@@ -55,7 +55,7 @@
 
         @Test
         func `minimum failure keeps partial delivery explicit`() {
-            var input = [1].bufferedIterator()
+            var input = Iterator::Iterator.Buffered([1])
             var selected: [Int] = []
             #expect(throws: Either<Repetition<PartialRangeFrom<Cardinal>, Void>.Error, Never>.left(.insufficient(actual: 1))) {
                 try (Cardinal(UInt(2))...).forEach(in: &input) { selected.append($0) }
@@ -122,7 +122,7 @@
         var read = 0
         var destroyed = 0
     }
-    private struct Numbers: Iterating, ~Copyable {
+    private struct Numbers: Iterator::Iterator.`Protocol`, ~Copyable {
         let counts: Counts
     }
 
@@ -137,7 +137,7 @@
         let counts: Counts
         deinit { counts.destroyed += 1 }
     }
-    private struct Tokens: Iterating, ~Copyable {
+    private struct Tokens: Iterator::Iterator.`Protocol`, ~Copyable {
         let counts: Counts
     }
 
@@ -147,7 +147,7 @@
             return Token(value: counts.read, counts: counts)
         }
     }
-    private struct Borrowed: Iterating, ~Copyable, ~Escapable {
+    private struct Borrowed: Iterator::Iterator.`Protocol`, ~Copyable, ~Escapable {
         let values: Span<Int>
         var offset = 0
         @_lifetime(copy values)
@@ -166,7 +166,7 @@
         @_lifetime(copy values)
         init(_ values: Span<Int>) { self.values = values }
     }
-    private struct Loans: Iterating, ~Copyable, ~Escapable {
+    private struct Loans: Iterator::Iterator.`Protocol`, ~Copyable, ~Escapable {
         let values: Span<Int>
         var offset = 0
         @_lifetime(copy values)
@@ -182,7 +182,7 @@
         }
     }
     private enum Fault: Swift.Error, Equatable { case unavailable }
-    private struct Failing: Iterating {
+    private struct Failing: Iterator::Iterator.`Protocol` {
         var count = 0
     }
 
@@ -198,7 +198,7 @@
         @Test
         func `a Swift Sequence is traversed only once`() throws {
             let source = SinglePass()
-            var input = source.bufferedIterator()
+            var input = Iterator::Iterator.Buffered(source)
             var values: [Int] = []
             try (Cardinal.zero...Cardinal(UInt(2))).forEach(in: &input) { values.append($0) }
             #expect(values == [0, 1])
@@ -213,7 +213,7 @@
             var values: [Int] = []
             try (Cardinal.zero...Cardinal(UInt(2))).forEach(from: source) { values.append($0) }
             #expect(values == [0, 1])
-            var input = source.bufferedIterator()
+            var input = Iterator::Iterator.Buffered(source)
             try Repetition((Cardinal.zero...), operation: Predicate<Int> { $0 < 3 }).forEach(in: &input) { values.append($0) }
             #expect(values == [0, 1, 2])
             #expect(input.next() == 3)
@@ -259,11 +259,11 @@
             var values = [1, 2].makeIterator()
             let delimiter = AnyIterator { values.next() }
             let selection = Search(sequence: delimiter).selecting(.start)
-            var first = [0, 1, 2, 3].bufferedIterator()
+            var first = Iterator::Iterator.Buffered([0, 1, 2, 3])
             var firstOutput: [Int] = []
             try selection.forEach(in: &first) { firstOutput.append($0) }
             #expect(firstOutput == [0])
-            var second = [9, 1, 2, 4].bufferedIterator()
+            var second = Iterator::Iterator.Buffered([9, 1, 2, 4])
             var secondOutput: [Int] = []
             try selection.forEach(in: &second) { secondOutput.append($0) }
             #expect(secondOutput == [9])
@@ -271,7 +271,7 @@
     }
 
     private func ownedIterator() -> Iterator::Iterator.Buffered<Iterator::Iterator.Standard<IndexingIterator<[Int]>>, Int, Never> {
-        [1, 2].bufferedIterator()
+        Iterator::Iterator.Buffered([1, 2])
     }
 
 #endif

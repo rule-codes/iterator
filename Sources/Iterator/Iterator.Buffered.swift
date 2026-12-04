@@ -1,6 +1,6 @@
 extension Iterator {
 
-    public struct Buffered<Base: Iterating & ~Copyable & ~Escapable, Element: ~Copyable, Failure: Swift::Error>: Iterating, ~Copyable, ~Escapable
+    public struct Buffered<Base: Iterator.`Protocol` & ~Copyable & ~Escapable, Element: ~Copyable, Failure: Swift::Error>: Iterator.`Protocol`, ~Copyable, ~Escapable
     where Base.Element == Element, Base.Failure == Failure {
         private var base: Base
         private var pending: Node?
@@ -38,3 +38,20 @@ extension Iterator {
 
 extension Iterator::Iterator.Buffered: Escapable
 where Base: ~Copyable & Escapable, Element: ~Copyable {}
+
+extension Iterator::Iterator.Buffered where Failure == Never {
+
+    public init<Source: Swift::Sequence>(_ source: consuming Source)
+    where Base == Iterator::Iterator.Standard<Source.Iterator> {
+        self.init(Iterator::Iterator.Standard(source.makeIterator()))
+    }
+}
+
+extension Iterator::Iterator.Buffered where Base: ~Copyable & ~Escapable, Element: ~Copyable {
+
+    @_lifetime(borrow source)
+    public init<Source: Iterable & ~Copyable & ~Escapable>(_ source: borrowing Source)
+    where Base == Iterator::Iterator.Flattened<Source.Iterator>, Source.Iterator.Element: Copyable & Escapable {
+        self.init(Iterator::Iterator.Flattened(source.makeIterator()))
+    }
+}

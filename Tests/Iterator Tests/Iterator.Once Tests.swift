@@ -1,5 +1,5 @@
 import Iterator
-import Iterator_Test_Support
+import Testing
 
 private struct Token: ~Copyable {
     let id: Int

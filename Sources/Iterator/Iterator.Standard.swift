@@ -1,5 +1,5 @@
 extension Iterator {
-    public struct Standard<Wrapped: Swift::IteratorProtocol>: Iterating {
+    public struct Standard<Wrapped: Swift::IteratorProtocol>: Iterator.`Protocol` {
         public var wrapped: Wrapped
         public init(_ wrapped: Wrapped) { self.wrapped = wrapped }
     }

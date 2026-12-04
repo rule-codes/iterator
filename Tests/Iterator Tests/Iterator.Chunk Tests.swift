@@ -1,7 +1,6 @@
 import Cardinal
 import Carrier
 import Iterator
-import Iterator_Test_Support
 import Testing
 
 private struct DripBulk: Iterator::Iterator.Chunk.`Protocol` {

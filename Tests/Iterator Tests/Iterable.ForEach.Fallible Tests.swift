@@ -2,7 +2,7 @@ import Cardinal
 import Carrier
 import Either
 import Iterator
-import Iterator_Test_Support
+import Testing
 
 private enum SourceError: Swift::Error { case boom }
 

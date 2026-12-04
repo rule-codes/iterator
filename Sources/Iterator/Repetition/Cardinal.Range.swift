@@ -42,7 +42,7 @@
 
     extension Cardinal.Range {
 
-        public func forEach<I: Iterating & ~Copyable & ~Escapable>(
+        public func forEach<I: Iterator::Iterator.`Protocol` & ~Copyable & ~Escapable>(
             in input: inout I,
             _ yield: (consuming I.Element) -> Void
         ) throws(Either<Repetition<Self, Void>.Error, I.Failure>)

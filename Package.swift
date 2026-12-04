@@ -13,9 +13,6 @@ let package = Package(
     ],
     products: [
         .library(name: "Iterator", targets: ["Iterator"]),
-
-        .library(name: "Iterator Foundation Integration", targets: ["Iterator Foundation Integration"]),
-        .library(name: "Iterator Test Support", targets: ["Iterator Test Support"]),
     ],
     traits: [
         .trait(name: "Empty", description: "Empty iterator conformance"),
@@ -68,26 +65,10 @@ let package = Package(
             ],
             path: "Sources/Iterator"
         ),
-
-        .target(
-            name: "Iterator Foundation Integration",
-            dependencies: [
-                .target(name: "Iterator")
-            ],
-            path: "Sources/Iterator Foundation Integration"
-        ),
-        .target(
-            name: "Iterator Test Support",
-            dependencies: [
-                .target(name: "Iterator")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Iterator Tests",
             dependencies: [
                 .target(name: "Iterator"),
-                .target(name: "Iterator Test Support"),
                 .product(name: "Carrier", package: "carrier"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Either", package: "either"),

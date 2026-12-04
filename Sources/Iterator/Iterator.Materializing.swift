@@ -21,10 +21,6 @@ extension Iterator {
 extension Iterator.Materializing
 where Source: ~Copyable & ~Escapable, Source.Element: Copyable & Escapable {
 
-    public typealias Element = Source.Element
-
-    public typealias Failure = Source.Failure
-
     @inlinable
     @_lifetime(&self)
     public mutating func next(
