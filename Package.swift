@@ -12,7 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Iterator", targets: ["Iterator"]),
+        .library(name: "Iterator", targets: ["Iterator"])
     ],
     traits: [
         .trait(name: "Empty", description: "Empty iterator conformance"),
