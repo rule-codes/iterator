@@ -3,7 +3,6 @@
     import Repetition
     import Cardinal
     import Predicate
-    import Predicate
     import Iterator
     import Either
     import Testing
