@@ -34,3 +34,9 @@ where Source: ~Copyable & ~Escapable, Source.Element: Copyable & Escapable {
         return slot.span.extracting(first: 0)
     }
 }
+
+#if Single
+    @available(*, deprecated, message: "rewrite: Iterator::Iterator.Materializing<Iterator::Iterator.Once<$0>>")
+    public typealias SingleMaterializingIterator<Element: Copyable> =
+        Iterator.Materializing<Iterator.Once<Element>>
+#endif
