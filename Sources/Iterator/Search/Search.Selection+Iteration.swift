@@ -7,14 +7,14 @@
         public func forEach<I: Iterator::Iterator.`Protocol` & ~Copyable & ~Escapable>(
             in input: inout Iterator::Iterator.Buffered<I, I.Element, I.Failure>,
             _ yield: (Pattern.Element) -> Void
-        ) throws(Either<Error, I.Failure>) where I.Element == Pattern.Element {
+        ) throws(Either<Search.Error, I.Failure>) where I.Element == Pattern.Element {
             try scan(in: &input, yield)
         }
 
         func scan<I: Iterator::Iterator.`Protocol` & ~Copyable & ~Escapable>(
             in input: inout Iterator::Iterator.Buffered<I, I.Element, I.Failure>,
             _ yield: (Pattern.Element) -> Void
-        ) throws(Either<Error, I.Failure>) where I.Element == Pattern.Element {
+        ) throws(Either<Search.Error, I.Failure>) where I.Element == Pattern.Element {
             let pattern = Array(delimiter)
             if pattern.isEmpty { return }
             var candidate: [Pattern.Element] = []

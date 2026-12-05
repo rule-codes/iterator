@@ -12,7 +12,7 @@
         where I.Element: ~Copyable & Escapable, Operation == Predicate<I.Element> {
             guard bounds.bounds != .empty else { throw .left(.emptyBounds) }
             var count = Cardinal.zero
-            while bounds.permitsAnother(after: count) {
+            while bounds.continues(after: count) {
                 guard count.rawValue != UInt.max else { throw .left(.countOverflow) }
                 do throws(I.Failure) {
                     guard let element = try input.next() else { break }

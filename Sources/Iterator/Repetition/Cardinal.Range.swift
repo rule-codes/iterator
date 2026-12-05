@@ -17,7 +17,7 @@
                 case .empty, .unbounded: .max
                 }
             var count = Cardinal.zero
-            while permitsAnother(after: count) {
+            while continues(after: count) {
                 guard count.rawValue != UInt.max else { throw .left(.countOverflow) }
                 do throws(S.Iterator.Failure) {
                     let span = try iterator.next(maximumCount: Cardinal(maximum.rawValue - count.rawValue))
@@ -49,7 +49,7 @@
         where I.Element: ~Copyable & ~Escapable {
             guard bounds != .empty else { throw .left(.emptyBounds) }
             var count = Cardinal.zero
-            while permitsAnother(after: count) {
+            while continues(after: count) {
                 guard count.rawValue != UInt.max else { throw .left(.countOverflow) }
                 do throws(I.Failure) {
                     guard let element = try input.next() else { break }
