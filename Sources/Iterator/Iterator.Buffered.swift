@@ -47,11 +47,15 @@ extension Iterator::Iterator.Buffered where Failure == Never {
     }
 }
 
-extension Iterator::Iterator.Buffered where Base: ~Copyable & ~Escapable, Element: ~Copyable {
+// An initializer of `Iterator.Buffered` that pins `Base` to `Iterator.Flattened<Source.Iterator>` aborts every
+// compiler built with assertions, Windows' among them (rule-codes/toolchain-issues#44), so an `Iterable` makes
+// its buffer itself.
+extension Iterable where Self: ~Copyable & ~Escapable, Iterator.Element: Copyable & Escapable {
 
-    @_lifetime(borrow source)
-    public init<Source: Iterable & ~Copyable & ~Escapable>(_ source: borrowing Source)
-    where Base == Iterator::Iterator.Flattened<Source.Iterator>, Source.Iterator.Element: Copyable & Escapable {
-        self.init(Iterator::Iterator.Flattened(source.makeIterator()))
+    @_lifetime(borrow self)
+    public func buffered() -> Iterator::Iterator.Buffered<
+        Iterator::Iterator.Flattened<Self.Iterator>, Self.Iterator.Element, Self.Iterator.Failure
+    > {
+        Iterator::Iterator.Buffered(Iterator::Iterator.Flattened(makeIterator()))
     }
 }

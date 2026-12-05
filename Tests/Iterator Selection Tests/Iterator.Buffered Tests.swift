@@ -213,7 +213,7 @@
             var values: [Int] = []
             try (Cardinal.zero...Cardinal(UInt(2))).forEach(from: source) { values.append($0) }
             #expect(values == [0, 1])
-            var input = Iterator::Iterator.Buffered(source)
+            var input = source.buffered()
             try Repetition((Cardinal.zero...), operation: Predicate<Int> { $0 < 3 }).forEach(in: &input) { values.append($0) }
             #expect(values == [0, 1, 2])
             #expect(input.next() == 3)
