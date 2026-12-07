@@ -52,7 +52,7 @@ extension `Iterator.Chunk Tests`.`Chunk iterators lend bounded spans and preserv
     @Test
     func `next returns an empty span at exhaustion`() {
         var iter = DripBulk([Int]())
-        let span = iter.next(maximumCount: Cardinal(1))
+        let span = iter.next(maximumCount: Cardinal.one)
         let isEmpty = span.isEmpty
         #expect(isEmpty)
     }
@@ -102,7 +102,7 @@ extension `Iterator.Chunk Tests`.`Chunk iterators lend bounded spans and preserv
         #expect(first == Cardinal(2))
 
         let exhausted: Cardinal = iter.skip(by: Cardinal(4))
-        #expect(exhausted == Cardinal(1))
+        #expect(exhausted == Cardinal.one)
         #expect(iter.next() == nil)
     }
 }
