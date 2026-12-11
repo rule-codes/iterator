@@ -18,12 +18,12 @@
                 }
             var count = Cardinal.zero
             while continues(after: count) {
-                guard count.rawValue != UInt.max else { throw .left(.countOverflow) }
+                guard count != Cardinal.max else { throw .left(.countOverflow) }
                 do throws(S.Iterator.Failure) {
-                    let span = try iterator.next(maximumCount: Cardinal(maximum.rawValue - count.rawValue))
+                    let span = try iterator.next(maximumCount: maximum.subtract.saturating(count))
                     if span.isEmpty { break }
                     for index in span.indices { yield(span[index]) }
-                    count = Cardinal(count.rawValue + UInt(span.count))
+                    count += Cardinal(UInt(span.count))
                 } catch { throw .right(error) }
             }
             guard contains(count) else {
@@ -50,11 +50,11 @@
             guard bounds != .empty else { throw .left(.emptyBounds) }
             var count = Cardinal.zero
             while continues(after: count) {
-                guard count.rawValue != UInt.max else { throw .left(.countOverflow) }
+                guard count != Cardinal.max else { throw .left(.countOverflow) }
                 do throws(I.Failure) {
                     guard let element = try input.next() else { break }
                     yield(element)
-                    count = Cardinal(count.rawValue + 1)
+                    count += .one
                 } catch { throw .right(error) }
             }
             guard contains(count) else {
