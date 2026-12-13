@@ -10,6 +10,3 @@ extension Iterator {
         mutating func next() throws(Failure) -> Element?
     }
 }
-
-@available(*, deprecated, message: "rewrite: Iterator::Iterator.`Protocol`")
-public typealias Iterating = Iterator.`Protocol`

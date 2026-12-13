@@ -40,17 +40,6 @@ let package = Package(
         ),
     ],
     targets: [
-        .testTarget(
-            name: "Iterator Selection Tests",
-            dependencies: [
-                .product(name: "Repetition", package: "repetition"),
-                .target(name: "Iterator"),
-                .product(name: "Search", package: "search"),
-                .product(name: "Predicate", package: "predicate"),
-                .product(name: "Either", package: "either"),
-                .product(name: "Cardinal", package: "cardinal"),
-            ]
-        ),
         .target(
             name: "Iterator",
             dependencies: [
@@ -72,6 +61,9 @@ let package = Package(
                 .product(name: "Carrier", package: "carrier"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Either", package: "either"),
+                .product(name: "Predicate", package: "predicate"),
+                .product(name: "Repetition", package: "repetition"),
+                .product(name: "Search", package: "search"),
             ],
             path: "Tests/Iterator Tests"
         ),

@@ -32,8 +32,3 @@ extension Iterator.Once where Element: ~Copyable & ~Escapable {
         }
     }
 }
-
-#if Single
-    @available(*, deprecated, renamed: "Iterator.Once")
-    public typealias SingleOnceIterator<Element: Copyable> = Iterator.Once<Element>
-#endif

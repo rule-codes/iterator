@@ -1,10 +1,5 @@
 public import Cardinal
 
-extension Iterator.Chunk {
-
-    public typealias `Protocol` = __IteratorChunkProtocol
-}
-
 extension Iterator.Chunk.`Protocol` where Self: ~Copyable & ~Escapable, Element: Copyable {
 
     @inlinable

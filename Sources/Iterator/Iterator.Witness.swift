@@ -30,6 +30,3 @@ extension Iterator.Witness {
         }
     }
 }
-
-@available(*, deprecated, renamed: "Iterator.Witness")
-public typealias Iteration = Iterator.Witness

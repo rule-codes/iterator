@@ -18,6 +18,11 @@ extension Iterator {
     }
 }
 
+extension Iterator.Chunk {
+
+    public typealias `Protocol` = __IteratorChunkProtocol
+}
+
 extension Iterator.Chunk: __IteratorChunkProtocol where Element: ~Copyable {
 
     public typealias Failure = Never
