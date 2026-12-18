@@ -1,11 +1,15 @@
-extension Iterator.Async {
+#if !hasFeature(Embedded)
 
-    public protocol `Protocol`<Element, Failure>: ~Copyable, ~Escapable {
+    extension Iterator.Async {
 
-        associatedtype Element: ~Copyable
+        public protocol `Protocol`<Element, Failure>: ~Copyable, ~Escapable {
 
-        associatedtype Failure: Swift::Error = Never
+            associatedtype Element: ~Copyable
 
-        mutating func next() async throws(Failure) -> sending Element?
+            associatedtype Failure: Swift::Error = Never
+
+            mutating func next() async throws(Failure) -> sending Element?
+        }
     }
-}
+
+#endif
