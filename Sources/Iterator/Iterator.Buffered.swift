@@ -2,9 +2,10 @@ extension Iterator {
 
     public struct Buffered<Base: Iterator.`Protocol` & ~Copyable & ~Escapable, Element: ~Copyable, Failure: Swift::Error>: Iterator.`Protocol`, ~Copyable, ~Escapable
     where Base.Element == Element, Base.Failure == Failure {
-        private var base: Base
-        private var pending: Node?
+        @usableFromInline var base: Base
+        @usableFromInline var pending: Node?
 
+        @inlinable
         @_lifetime(copy base)
         public init(_ base: consuming Base) {
             self.base = base
@@ -18,6 +19,7 @@ where Base: ~Copyable & Escapable, Element: ~Copyable {}
 
 extension Iterator::Iterator.Buffered where Failure == Never {
 
+    @inlinable
     public init<Source: Swift::Sequence>(_ source: consuming Source)
     where Base == Iterator::Iterator.Standard<Source.Iterator> {
         self.init(Iterator::Iterator.Standard(source.makeIterator()))
@@ -26,6 +28,7 @@ extension Iterator::Iterator.Buffered where Failure == Never {
 
 extension Iterable where Self: ~Copyable & ~Escapable, Iterator.Element: Copyable & Escapable {
 
+    @inlinable
     @_lifetime(borrow self)
     public func buffered()
         -> Iterator::Iterator.Buffered<
@@ -38,15 +41,7 @@ extension Iterable where Self: ~Copyable & ~Escapable, Iterator.Element: Copyabl
 
 extension Iterator.Buffered where Base: ~Copyable & ~Escapable, Element: ~Copyable {
 
-    private final class Node {
-        var element: Element?
-        let next: Node?
-        init(_ element: consuming Element, next: Node?) {
-            self.element = .some(consume element)
-            self.next = next
-        }
-    }
-
+    @inlinable
     public mutating func next() throws(Failure) -> Element? {
         if let node = pending {
             pending = node.next
@@ -57,6 +52,7 @@ extension Iterator.Buffered where Base: ~Copyable & ~Escapable, Element: ~Copyab
         return try base.next()
     }
 
+    @inlinable
     public mutating func unread(_ element: consuming Element) {
         pending = Node(element, next: pending)
     }

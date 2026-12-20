@@ -4,6 +4,7 @@
 
     extension Search.Selection where Pattern: Swift::Collection, Pattern.Element: Equatable {
 
+        @inlinable
         public func forEach<I: Iterator::Iterator.`Protocol` & ~Copyable & ~Escapable>(
             in input: inout Iterator::Iterator.Buffered<I, I.Element, I.Failure>,
             _ yield: (Pattern.Element) -> Void
@@ -11,6 +12,7 @@
             try scan(in: &input, yield)
         }
 
+        @inlinable
         func scan<I: Iterator::Iterator.`Protocol` & ~Copyable & ~Escapable>(
             in input: inout Iterator::Iterator.Buffered<I, I.Element, I.Failure>,
             _ yield: (Pattern.Element) -> Void
@@ -18,6 +20,7 @@
             let pattern = Array(delimiter)
             if pattern.isEmpty { return }
             var candidate: [Pattern.Element] = []
+            candidate.reserveCapacity(pattern.count)
             while true {
                 while candidate.count < pattern.count {
                     let next: Pattern.Element?

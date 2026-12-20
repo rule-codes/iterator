@@ -5,6 +5,7 @@
 
     extension Cardinal.Range {
 
+        @inlinable
         public func forEach<S: Iterable & ~Copyable & ~Escapable>(
             from source: borrowing S,
             _ yield: (borrowing S.Iterator.Element) -> Void
@@ -42,6 +43,7 @@
 
     extension Cardinal.Range {
 
+        @inlinable
         public func forEach<I: Iterator::Iterator.`Protocol` & ~Copyable & ~Escapable>(
             in input: inout I,
             _ yield: (consuming I.Element) -> Void

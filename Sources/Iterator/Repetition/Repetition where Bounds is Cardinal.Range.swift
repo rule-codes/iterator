@@ -5,6 +5,7 @@
     public import Either
 
     extension Repetition where Bounds: Cardinal.Range {
+        @inlinable
         public func forEach<I: Iterator::Iterator.`Protocol` & ~Copyable & ~Escapable>(
             in input: inout Iterator.Buffered<I, I.Element, I.Failure>,
             _ yield: (consuming I.Element) -> Void
