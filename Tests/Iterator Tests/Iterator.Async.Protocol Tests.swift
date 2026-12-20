@@ -51,7 +51,7 @@ extension `Iterator.Async.Protocol Tests` {
 
 extension `Iterator.Async.Protocol Tests` {
 
-    @Test func `elements that cannot be copied arrive in order, and the end stays`() async {
+    @Test(.timeLimit(.minutes(1))) func `elements that cannot be copied arrive in order, and the end stays`() async {
         var tokens = Tokens(left: 2)
         let first = await tokens.next()?.value
         let second = await tokens.next()?.value
@@ -63,7 +63,7 @@ extension `Iterator.Async.Protocol Tests` {
         #expect(again)
     }
 
-    @Test func `a value that is not Sendable goes to another task, and a cut is an error of its own type`() async {
+    @Test(.timeLimit(.minutes(1))) func `a value that is not Sendable goes to another task, and a cut is an error of its own type`() async {
         var plains = Plains(left: 3)
         await #expect(throws: Cut.self) { _ = try await Self.sum(&plains) }
     }
