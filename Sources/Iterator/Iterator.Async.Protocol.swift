@@ -1,15 +1,13 @@
-#if !hasFeature(Embedded)
+internal import _Concurrency
 
-    extension Iterator.Async {
+extension Iterator.Async {
 
-        public protocol `Protocol`<Element, Failure>: ~Copyable, ~Escapable {
+    public protocol `Protocol`<Element, Failure>: ~Copyable, ~Escapable {
 
-            associatedtype Element: ~Copyable
+        associatedtype Element: ~Copyable
 
-            associatedtype Failure: Swift::Error = Never
+        associatedtype Failure: Swift::Error = Never
 
-            mutating func next() async throws(Failure) -> sending Element?
-        }
+        mutating func next() async throws(Failure) -> sending Element?
     }
-
-#endif
+}
