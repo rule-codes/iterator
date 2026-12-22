@@ -43,6 +43,13 @@ extension `Iterable.Terminals Tests`.`Iterable terminal operations inspect and r
     }
 
     @Test
+    func `allSatisfy is true when every element matches, false at the first that does not`() {
+        let source = IntSource(values: [1, 2, 3])
+        #expect(source.allSatisfy { $0 > 0 })
+        #expect(!source.allSatisfy { $0 > 1 })
+    }
+
+    @Test
     func `reduce(into:) folds across every element`() {
         let source = IntSource(values: [1, 2, 3, 4])
         let sum = source.reduce(into: 0) { accumulator, element in

@@ -110,6 +110,36 @@ extension `Iterable.ForEach.Fallible Tests`.`Fallible traversal distinguishes it
     }
 
     @Test
+    func `fallible first(where:) returns a match before the iterator fails, else its failure`() throws {
+        let source = FailingSource(values: [10, 20, 30], failAt: 2)
+        #expect(try source.first { $0 == 20 } == 20)
+        #expect(try FailingSource(values: [10], failAt: 99).first { $0 == 99 } == nil)
+        var isRight = false
+        do throws(Either<Never, SourceError>) {
+            _ = try source.first { $0 == 30 }
+        } catch {
+            if case .right = error { isRight = true }
+        }
+        #expect(isRight)
+    }
+
+    @Test
+    func `fallible first(where:) surfaces a predicate error as Either.left`() {
+        enum Stop: Swift::Error { case now }
+        let source = FailingSource(values: [10, 20, 30], failAt: 99)
+        var isLeft = false
+        do throws(Either<Stop, SourceError>) {
+            _ = try source.first { (element: Int) throws(Stop) -> Bool in
+                if element == 20 { throw Stop.now }
+                return false
+            }
+        } catch {
+            if case .left = error { isLeft = true }
+        }
+        #expect(isLeft)
+    }
+
+    @Test
     func `fallible reduce surfaces a closure error as Either.left`() {
         enum Stop: Swift::Error { case now }
         let source = FailingSource(values: [10, 20, 30], failAt: 99)
