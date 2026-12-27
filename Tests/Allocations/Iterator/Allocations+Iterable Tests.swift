@@ -5,12 +5,9 @@
     import Testing
 
     extension Allocations {
-        // WHY: never mutated after init; the counts read it so the calls are not folded at compile time.
-        nonisolated(unsafe) static let values: [Swift.Int] = [1, 2, 3]
-        // WHY: never mutated after init; the counts read it so the calls are not folded at compile time.
-        nonisolated(unsafe) static let single: Single<Swift.Int> = Single(1)
-        // WHY: never mutated after init; the counts read it so the calls are not folded at compile time.
-        nonisolated(unsafe) static let bound: Cardinal = Cardinal(Swift.UInt(3))
+        static let values: [Swift.Int] = [1, 2, 3]
+        static let single: Single<Swift.Int> = Single(1)
+        static let bound: Cardinal = Cardinal(Swift.UInt(3))
 
         @inline(__always)
         static func containsInGeneral<S: Iterable>(_ source: borrowing S) -> Swift.Bool

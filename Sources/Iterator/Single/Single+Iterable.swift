@@ -32,9 +32,9 @@
         public mutating func next(
             maximumCount: some Carrier.`Protocol`<Cardinal>
         ) -> Swift::Span<Element> {
-            let take = done || maximumCount.underlying == .zero ? 0 : 1
-            if take == 1 { done = true }
-            return storage.span.extracting(first: take)
+            guard !done, maximumCount.underlying > .zero else { return Swift::Span<Element>() }
+            done = true
+            return storage.span
         }
     }
 #endif

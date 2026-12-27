@@ -45,6 +45,15 @@
         }
 
         @Test
+        func `an empty delimiter is found at once and reads nothing`() throws {
+            var input = Iterator::Iterator.Buffered("ab")
+            var selected = ""
+            try Search("").selecting(.end).forEach(in: &input) { selected.append($0) }
+            #expect(selected.isEmpty)
+            #expect(input.next() == "a")
+        }
+
+        @Test
         func `maximum count performs no extra read`() throws {
             let reads = Counts()
             var input = Iterator::Iterator.Buffered(Numbers(counts: reads))

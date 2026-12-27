@@ -26,11 +26,10 @@ where Source: ~Copyable & ~Escapable, Source.Element: Copyable & Escapable {
     public mutating func next(
         maximumCount: some Carrier.`Protocol`<Cardinal>
     ) throws(Source.Failure) -> Swift::Span<Source.Element> {
-        guard maximumCount.underlying > .zero else { return Swift::Span<Source.Element>() }
-        if let value = try source.next() {
-            if slot.isEmpty { slot.append(value) } else { slot[0] = value }
-            return slot.span.extracting(first: 1)
+        guard maximumCount.underlying > .zero, let value = try source.next() else {
+            return Swift::Span<Source.Element>()
         }
-        return slot.span.extracting(first: 0)
+        if slot.isEmpty { slot.append(value) } else { slot[0] = value }
+        return slot.span.extracting(first: 1)
     }
 }

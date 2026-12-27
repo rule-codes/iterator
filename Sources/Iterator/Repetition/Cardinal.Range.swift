@@ -6,27 +6,34 @@
     extension Cardinal.Range {
 
         @inlinable
+        var maximum: Cardinal? {
+            switch bounds {
+            case .empty: nil
+            case .bounded(_, let maximum): maximum
+            case .unbounded: .max
+            }
+        }
+    }
+
+    extension Cardinal.Range {
+
+        @inlinable
         public func forEach<S: Iterable & ~Copyable & ~Escapable>(
             from source: borrowing S,
             _ yield: (borrowing S.Iterator.Element) -> Void
         ) throws(Either<Repetition<Self, Void>.Error, S.Iterator.Failure>) where S.Iterator.Element: ~Copyable {
             var iterator = source.makeIterator()
-            guard bounds != .empty else { throw .left(.emptyBounds) }
-            let maximum: Cardinal =
-                switch bounds {
-                case .bounded(_, let maximum): maximum
-                case .empty, .unbounded: .max
-                }
-            var count = Cardinal.zero
-            while continues(after: count) {
-                guard count != Cardinal.max else { throw .left(.countOverflow) }
+            guard let maximum else { throw .left(.emptyBounds) }
+            var remaining = maximum
+            while remaining > .zero {
                 do throws(S.Iterator.Failure) {
-                    let span = try iterator.next(maximumCount: maximum.subtract.saturating(count))
+                    let span = try iterator.next(maximumCount: remaining)
                     if span.isEmpty { break }
                     for index in span.indices { yield(span[index]) }
-                    count += Cardinal(UInt(span.count))
+                    remaining = remaining.subtract.saturating(Cardinal(UInt(span.count)))
                 } catch { throw .right(error) }
             }
+            let count = maximum.subtract.saturating(remaining)
             guard contains(count) else {
                 throw .left(.insufficient(actual: count))
             }
@@ -49,14 +56,13 @@
             _ yield: (consuming I.Element) -> Void
         ) throws(Either<Repetition<Self, Void>.Error, I.Failure>)
         where I.Element: ~Copyable & ~Escapable {
-            guard bounds != .empty else { throw .left(.emptyBounds) }
+            guard let maximum else { throw .left(.emptyBounds) }
             var count = Cardinal.zero
-            while continues(after: count) {
-                guard count != Cardinal.max else { throw .left(.countOverflow) }
+            while count < maximum {
                 do throws(I.Failure) {
                     guard let element = try input.next() else { break }
                     yield(element)
-                    count += .one
+                    count = count.add.saturating(.one)
                 } catch { throw .right(error) }
             }
             guard contains(count) else {

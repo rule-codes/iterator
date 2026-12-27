@@ -154,4 +154,35 @@ extension `Iterable.ForEach.Fallible Tests`.`Fallible traversal distinguishes it
         }
         #expect(isLeft)
     }
+
+    @Test
+    func `a source that does not fail answers for all its elements`() throws {
+        let source = FailingSource(values: [10, 20, 30], failAt: 99)
+        #expect(try source.contains { $0 == 30 })
+        #expect(try !source.contains { $0 == 40 })
+        #expect(try source.reduce(into: 0) { $0 += $1 } == 60)
+        var seen: [Int] = []
+        try source.forEach { seen.append($0) }
+        #expect(seen == [10, 20, 30])
+    }
+
+    @Test
+    func `fallible contains surfaces a predicate error as Either.left`() {
+        enum Stop: Swift::Error, Equatable { case now }
+        let source = FailingSource(values: [10, 20, 30], failAt: 99)
+        #expect(throws: Either<Stop, SourceError>.left(.now)) {
+            _ = try source.contains { (element: Int) throws(Stop) -> Bool in
+                if element == 20 { throw Stop.now }
+                return false
+            }
+        }
+    }
+
+    @Test
+    func `fallible reduce surfaces an iterator failure as Either.right`() {
+        let source = FailingSource(values: [10, 20, 30], failAt: 2)
+        #expect(throws: Either<Never, SourceError>.right(.boom)) {
+            _ = try source.reduce(into: 0) { $0 += $1 }
+        }
+    }
 }

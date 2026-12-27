@@ -14,7 +14,6 @@
             guard bounds.bounds != .empty else { throw .left(.emptyBounds) }
             var count = Cardinal.zero
             while bounds.continues(after: count) {
-                guard count.rawValue != UInt.max else { throw .left(.countOverflow) }
                 do throws(I.Failure) {
                     guard let element = try input.next() else { break }
                     guard operation(element) else {
@@ -22,7 +21,7 @@
                         break
                     }
                     yield(element)
-                    count = Cardinal(count.rawValue + 1)
+                    count = count.add.saturating(.one)
                 } catch { throw .right(error) }
             }
             guard bounds.contains(count) else { throw .left(.insufficient(actual: count)) }

@@ -148,6 +148,17 @@
         }
 
         @Test
+        func `Cardinal.Range.forEach(in:_:) allocates nothing`() {
+            let range = Cardinal.zero...Self.bound
+            Self.record("Cardinal.Range.forEach(in:_:)", expected: 0) {
+                var input = Iterator.Standard(Self.values.makeIterator())
+                var sum = 0
+                do { try range.forEach(in: &input) { sum += $0 } } catch {}
+                Benchmark.consume(sum)
+            }
+        }
+
+        @Test
         func `Repetition.forEach(in:_:) allocates nothing`() {
             let repetition = Repetition(Cardinal.zero..., operation: Predicate<Swift.Int> { $0 < 3 })
             Self.record("Repetition.forEach(in:_:)", expected: 0) {

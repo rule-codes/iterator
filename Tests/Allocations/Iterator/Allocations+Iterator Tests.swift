@@ -4,8 +4,7 @@
     import Testing
 
     extension Allocations {
-        // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
-        nonisolated(unsafe) static let element: Swift.Int = 1
+        static let element: Swift.Int = 1
 
         @Test
         func `Iterator.repeating(_:) keeps its element in a closure`() {

@@ -34,7 +34,7 @@ extension Iterator.Chunk: __IteratorChunkProtocol where Element: ~Copyable {
     ) -> Swift::Span<Element> {
         let remaining = count.subtract.saturating(position)
         let take = Swift::min(maximumCount.underlying, remaining)
-        guard take > .zero else { return span.extracting(first: Cardinal.zero) }
+        guard take > .zero else { return Swift::Span<Element>() }
         let result = span.extracting(droppingFirst: position).extracting(first: take)
         position = position.add.saturating(take)
         return result
