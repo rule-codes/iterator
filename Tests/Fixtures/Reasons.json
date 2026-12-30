@@ -1,14 +1,7 @@
 [
   {
-    "place": "Sources/Iterator/Iterator.Materializing.swift next index",
-    "digest": "8472a3d6c5c30480-63765c6af89d376e",
-    "claim": "safe",
-    "reason": "Span.extracting(first:) of the standard library takes every length of 0 or more, also one past the end, and the length here is the literal 1. Returning the whole span of slot instead made Cardinal.Range.forEach(from:) 27% slower, for the compiler then no longer knows that one element is lent.",
-    "writer": 10052
-  },
-  {
     "place": "Sources/Iterator/Search/Search.Selection where Pattern is Swift.Collection, Pattern.Element is Equatable.swift scan precondition",
-    "digest": "3aa7c503f73f0079-f7333439c85aaeb0",
+    "digest": "df1fbfadeb45c273-d42bab50f87f7dae",
     "claim": "safe",
     "reason": "candidate holds at least one element here: `if pattern.isEmpty { return }` leaves a pattern of one element or more, and the loop `while candidate.count < pattern.count` above ends only when candidate is at least as long as pattern.",
     "writer": 10052
