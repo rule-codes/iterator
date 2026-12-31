@@ -14,3 +14,7 @@ extension Iterator.Flattened where Source: ~Copyable & ~Escapable {
         try source.next()
     }
 }
+
+extension Iterator.Flattened: Swift.Sendable where Source: Swift.Sendable {}
+extension Iterator.Flattened: Swift.Equatable where Source: Swift.Equatable {}
+extension Iterator.Flattened: Swift.Hashable where Source: Swift.Hashable {}

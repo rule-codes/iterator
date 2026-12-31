@@ -10,3 +10,7 @@ extension Iterator.Standard {
     @inlinable
     public mutating func next() -> Wrapped.Element? { wrapped.next() }
 }
+
+extension Iterator.Standard: Swift.Sendable where Wrapped: Swift.Sendable {}
+extension Iterator.Standard: Swift.Equatable where Wrapped: Swift.Equatable {}
+extension Iterator.Standard: Swift.Hashable where Wrapped: Swift.Hashable {}

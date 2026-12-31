@@ -32,3 +32,5 @@ extension Iterator.Once where Element: ~Copyable & ~Escapable {
         }
     }
 }
+
+extension Iterator.Once: Swift.Sendable where Element: Swift.Sendable {}

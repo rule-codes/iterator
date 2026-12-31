@@ -40,3 +40,5 @@ extension Iterator.Chunk: __IteratorChunkProtocol where Element: ~Copyable {
         return result
     }
 }
+
+extension Iterator.Chunk: Swift.Sendable where Element: Swift.Sendable {}
