@@ -38,6 +38,7 @@ let package = Package(
             url: "https://github.com/rule-codes/either",
             branch: "main"
         ),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -64,6 +65,7 @@ let package = Package(
                 .product(name: "Predicate", package: "predicate", condition: .when(traits: ["Repetition", "Search"])),
                 .product(name: "Repetition", package: "repetition", condition: .when(traits: ["Repetition", "Search"])),
                 .product(name: "Search", package: "search", condition: .when(traits: ["Repetition", "Search"])),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ],
             path: "Tests/Iterator Tests"
         ),
