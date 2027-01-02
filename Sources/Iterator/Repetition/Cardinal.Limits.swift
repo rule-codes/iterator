@@ -3,19 +3,19 @@
     public import Cardinal
     public import Either
 
-    extension Cardinal.Range {
+    extension Cardinal.Limits {
 
         @inlinable
         var maximum: Cardinal? {
             switch bounds {
             case .empty: nil
             case .bounded(_, let maximum): maximum
-            case .unbounded: .max
+            case .atLeast: .max
             }
         }
     }
 
-    extension Cardinal.Range {
+    extension Cardinal.Limits {
 
         @inlinable
         public func forEach<S: Iterable & ~Copyable & ~Escapable>(
@@ -48,7 +48,7 @@
     internal import Predicate
     public import Either
 
-    extension Cardinal.Range {
+    extension Cardinal.Limits {
 
         @inlinable
         public func forEach<I: Iterator::Iterator.`Protocol` & ~Copyable & ~Escapable>(

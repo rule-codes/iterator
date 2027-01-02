@@ -71,6 +71,7 @@ let package = Package(
                 .target(name: "Iterator Test Support"),
                 .product(name: "Carrier", package: "carrier"),
                 .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Cardinal Test Support", package: "cardinal", condition: .when(traits: ["Repetition"])),
                 .product(name: "Either", package: "either"),
                 .product(name: "Predicate", package: "predicate", condition: .when(traits: ["Repetition", "Search"])),
                 .product(name: "Repetition", package: "repetition", condition: .when(traits: ["Repetition", "Search"])),

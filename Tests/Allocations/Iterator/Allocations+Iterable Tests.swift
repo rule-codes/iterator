@@ -126,9 +126,9 @@
         }
 
         @Test
-        func `Cardinal.Range.forEach(from:_:) allocates nothing`() {
+        func `Cardinal.Limits.forEach(from:_:) allocates nothing`() {
             let range = Cardinal.zero...Self.bound
-            Self.record("Cardinal.Range.forEach(from:_:)", expected: 0) {
+            Self.record("Cardinal.Limits.forEach(from:_:)", expected: 0) {
                 var sum = 0
                 do { try range.forEach(from: Self.single) { sum += $0 } } catch {}
                 Benchmark.consume(sum)

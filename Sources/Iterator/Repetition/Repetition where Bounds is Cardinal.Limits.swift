@@ -4,7 +4,7 @@
     public import Predicate
     public import Either
 
-    extension Repetition where Bounds: Cardinal.Range {
+    extension Repetition where Bounds: Cardinal.Limits {
         @inlinable
         public func forEach<I: Iterator::Iterator.`Protocol` & ~Copyable & ~Escapable>(
             in input: inout Iterator.Buffered<I, I.Element, I.Failure>,

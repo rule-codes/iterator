@@ -1,5 +1,6 @@
 #if Repetition
     import Cardinal
+    import Cardinal_Test_Support
     import Either
     import Iterator
     import Repetition
@@ -35,9 +36,18 @@
         }
     }
 
-    private typealias Failure<Bounds: Cardinal.Range> = Either<Repetition<Bounds, Void>.Error, Fault>
+    private typealias Failure<Bounds: Cardinal.Limits> = Either<Repetition<Bounds, Void>.Error, Fault>
 
-    @Suite struct `Cardinal.Range Tests` {
+    @Suite struct `Cardinal.Limits Tests` {
+        @Test
+        func `the range that takes from a source keeps the law of its bounds`() throws {
+            let range = Cardinal(2)...Cardinal(3)
+            var lent: [Int] = []
+            try range.forEach(from: Source(count: 4)) { lent.append($0) }
+            #expect(lent == [4, 3, 2])
+            for count: Cardinal in [0, 1, 2, 3, 4, 6, .max] { #expect(Cardinal.Laws.bounds(range, decide: count)) }
+        }
+
         @Test
         func `an unbounded range takes every element of the source`() throws {
             var lent: [Int] = []

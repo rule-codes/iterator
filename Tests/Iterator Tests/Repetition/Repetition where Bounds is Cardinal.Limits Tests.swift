@@ -24,9 +24,9 @@
         }
     }
 
-    private typealias Failure<Bounds: Cardinal.Range> = Either<Repetition<Bounds, Void>.Error, Fault>
+    private typealias Failure<Bounds: Cardinal.Limits> = Either<Repetition<Bounds, Void>.Error, Fault>
 
-    @Suite struct `Repetition where Bounds is Cardinal.Range Tests` {
+    @Suite struct `Repetition where Bounds is Cardinal.Limits Tests` {
         @Test
         func `the end of the input ends an unbounded repetition`() throws {
             var input = Iterator::Iterator.Buffered(Countdown(left: 3, fails: false))
