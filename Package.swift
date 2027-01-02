@@ -12,7 +12,8 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Iterator", targets: ["Iterator"])
+        .library(name: "Iterator", targets: ["Iterator"]),
+        .library(name: "Iterator Test Support", targets: ["Iterator Test Support"]),
     ],
     traits: [
         .trait(name: "Empty", description: "Empty iterator conformance"),
@@ -55,10 +56,19 @@ let package = Package(
             ],
             path: "Sources/Iterator"
         ),
+        .target(
+            name: "Iterator Test Support",
+            dependencies: [
+                .target(name: "Iterator"),
+                .product(name: "Cardinal", package: "cardinal"),
+            ],
+            path: "Tests/Support"
+        ),
         .testTarget(
             name: "Iterator Tests",
             dependencies: [
                 .target(name: "Iterator"),
+                .target(name: "Iterator Test Support"),
                 .product(name: "Carrier", package: "carrier"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Either", package: "either"),
