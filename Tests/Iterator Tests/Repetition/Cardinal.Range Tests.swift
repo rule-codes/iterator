@@ -41,12 +41,12 @@
         @Test
         func `an unbounded range takes every element of the source`() throws {
             var lent: [Int] = []
-            try (Cardinal(UInt(2))...).forEach(from: Source(count: 3)) { lent.append($0) }
+            try (Cardinal(2)...).forEach(from: Source(count: 3)) { lent.append($0) }
             #expect(lent == [3, 2, 1])
 
             var input = Countdown(left: 3, fails: false)
             var moved: [Int] = []
-            try (Cardinal(UInt(2))...).forEach(in: &input) { moved.append($0) }
+            try (Cardinal(2)...).forEach(in: &input) { moved.append($0) }
             #expect(moved == [3, 2, 1])
         }
 
@@ -68,8 +68,8 @@
         @Test
         func `too few lent elements are delivered and then reported with their number`() {
             var lent: [Int] = []
-            #expect(throws: Failure<ClosedRange<Cardinal>>.left(.insufficient(actual: Cardinal(UInt(2))))) {
-                try (Cardinal(UInt(3))...Cardinal(UInt(5))).forEach(from: Source(count: 2)) { lent.append($0) }
+            #expect(throws: Failure<ClosedRange<Cardinal>>.left(.insufficient(actual: Cardinal(2)))) {
+                try (Cardinal(3)...Cardinal(5)).forEach(from: Source(count: 2)) { lent.append($0) }
             }
             #expect(lent == [2, 1])
         }

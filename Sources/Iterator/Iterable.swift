@@ -20,7 +20,7 @@ extension Iterable where Self: ~Copyable & ~Escapable {
         while true {
             let span: Swift::Span<Iterator.Element>
             do throws(Iterator.Failure) {
-                span = try iterator.next(maximumCount: Cardinal(UInt.max))
+                span = try iterator.next(maximumCount: Cardinal.max)
             } catch { throw Either.right(error) }
             if span.isEmpty { return false }
             for i in span.indices {
@@ -41,7 +41,7 @@ extension Iterable where Self: ~Copyable & ~Escapable {
         while true {
             let span: Swift::Span<Iterator.Element>
             do throws(Iterator.Failure) {
-                span = try iterator.next(maximumCount: Cardinal(UInt.max))
+                span = try iterator.next(maximumCount: Cardinal.max)
             } catch {
                 throw Either.right(error)
             }
@@ -66,7 +66,7 @@ extension Iterable where Self: ~Copyable & ~Escapable {
         while true {
             let span: Swift::Span<Iterator.Element>
             do throws(Iterator.Failure) {
-                span = try iterator.next(maximumCount: Cardinal(UInt.max))
+                span = try iterator.next(maximumCount: Cardinal.max)
             } catch { throw Either.right(error) }
             if span.isEmpty { return result }
             for i in span.indices {

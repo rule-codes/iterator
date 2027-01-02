@@ -38,7 +38,7 @@
             var iterator = Single(7).makeIterator()
             #expect(iterator.next(maximumCount: Cardinal.zero).count == 0)
             do {
-                let first = iterator.next(maximumCount: Cardinal(UInt(2)))
+                let first = iterator.next(maximumCount: Cardinal(2))
                 #expect(first.count == 1)
                 #expect(first[0] == 7)
             }

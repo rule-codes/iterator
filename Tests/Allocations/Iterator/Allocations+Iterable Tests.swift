@@ -7,7 +7,7 @@
     extension Allocations {
         static let values: [Swift.Int] = [1, 2, 3]
         static let single: Single<Swift.Int> = Single(1)
-        static let bound: Cardinal = Cardinal(Swift.UInt(3))
+        static let bound: Cardinal = 3
 
         @inline(__always)
         static func containsInGeneral<S: Iterable>(_ source: borrowing S) -> Swift.Bool

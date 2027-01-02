@@ -17,7 +17,7 @@ extension Iterable where Self: ~Copyable & ~Escapable, Iterator.Failure == Never
     ) throws(E) -> Bool {
         var iterator = makeIterator()
         while true {
-            let span = iterator.next(maximumCount: Cardinal(UInt.max))
+            let span = iterator.next(maximumCount: Cardinal.max)
             if span.isEmpty { break }
             for i in span.indices {
                 if try predicate(span[i]) { return true }
@@ -32,7 +32,7 @@ extension Iterable where Self: ~Copyable & ~Escapable, Iterator.Failure == Never
     ) throws(E) {
         var iterator = makeIterator()
         while true {
-            let span = iterator.next(maximumCount: Cardinal(UInt.max))
+            let span = iterator.next(maximumCount: Cardinal.max)
             if span.isEmpty { break }
             for i in span.indices {
                 try body(span[i])
@@ -48,7 +48,7 @@ extension Iterable where Self: ~Copyable & ~Escapable, Iterator.Failure == Never
         var result = initial
         var iterator = makeIterator()
         while true {
-            let span = iterator.next(maximumCount: Cardinal(UInt.max))
+            let span = iterator.next(maximumCount: Cardinal.max)
             if span.isEmpty { break }
             for i in span.indices {
                 try accumulate(&result, span[i])

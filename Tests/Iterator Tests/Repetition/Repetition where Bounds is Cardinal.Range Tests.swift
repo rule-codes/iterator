@@ -48,8 +48,8 @@
         func `too few matches are reported with their number and the rejected element stays`() throws {
             var input = Iterator::Iterator.Buffered(Countdown(left: 3, fails: false))
             var taken: [Int] = []
-            #expect(throws: Failure<PartialRangeFrom<Cardinal>>.left(.insufficient(actual: Cardinal(UInt(2))))) {
-                try Repetition(Cardinal(UInt(3))..., operation: Predicate<Int> { $0 > 1 }).forEach(in: &input) { taken.append($0) }
+            #expect(throws: Failure<PartialRangeFrom<Cardinal>>.left(.insufficient(actual: Cardinal(2)))) {
+                try Repetition(Cardinal(3)..., operation: Predicate<Int> { $0 > 1 }).forEach(in: &input) { taken.append($0) }
             }
             #expect(taken == [3, 2])
             #expect(try input.next() == 1)

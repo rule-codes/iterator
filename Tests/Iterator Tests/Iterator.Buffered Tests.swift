@@ -57,7 +57,7 @@
         func `maximum count performs no extra read`() throws {
             let reads = Counts()
             var input = Iterator::Iterator.Buffered(Numbers(counts: reads))
-            try (Cardinal.zero...Cardinal(UInt(2))).forEach(in: &input) { _ in }
+            try (Cardinal.zero...Cardinal(2)).forEach(in: &input) { _ in }
             #expect(reads.read == 2)
             #expect(input.next() == 2)
         }
@@ -67,7 +67,7 @@
             var input = Iterator::Iterator.Buffered([1])
             var selected: [Int] = []
             #expect(throws: Either<Repetition<PartialRangeFrom<Cardinal>, Void>.Error, Never>.left(.insufficient(actual: 1))) {
-                try (Cardinal(UInt(2))...).forEach(in: &input) { selected.append($0) }
+                try (Cardinal(2)...).forEach(in: &input) { selected.append($0) }
             }
             #expect(selected == [1])
             #expect(input.next() == nil)
@@ -111,7 +111,7 @@
             var selected: [Int] = []
             let positive = Predicate<Loan> { $0.values[0] > 0 }
             let selectedPredicate = positive.and(.always)
-            try (Cardinal.zero...Cardinal(UInt(2))).forEach(in: &input) {
+            try (Cardinal.zero...Cardinal(2)).forEach(in: &input) {
                 if selectedPredicate($0) { selected.append($0.values[0]) }
             }
             #expect(selected == [1, 2])
@@ -209,7 +209,7 @@
             let source = SinglePass()
             var input = Iterator::Iterator.Buffered(source)
             var values: [Int] = []
-            try (Cardinal.zero...Cardinal(UInt(2))).forEach(in: &input) { values.append($0) }
+            try (Cardinal.zero...Cardinal(2)).forEach(in: &input) { values.append($0) }
             #expect(values == [0, 1])
             #expect(source.iterations == 1)
             #expect(input.next() == 2)
@@ -220,7 +220,7 @@
             let counts = Counts()
             let source = Chunks(counts: counts)
             var values: [Int] = []
-            try (Cardinal.zero...Cardinal(UInt(2))).forEach(from: source) { values.append($0) }
+            try (Cardinal.zero...Cardinal(2)).forEach(from: source) { values.append($0) }
             #expect(values == [0, 1])
             var input = source.buffered()
             try Repetition((Cardinal.zero...), operation: Predicate<Int> { $0 < 3 }).forEach(in: &input) { values.append($0) }

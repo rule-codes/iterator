@@ -11,7 +11,7 @@ extension Iterable where Self: ~Copyable & ~Escapable, Iterator.Element: Copyabl
         while true {
             let span: Swift::Span<Iterator.Element>
             do throws(Iterator.Failure) {
-                span = try iterator.next(maximumCount: Cardinal(UInt.max))
+                span = try iterator.next(maximumCount: Cardinal.max)
             } catch { throw Either.right(error) }
             if span.isEmpty { return nil }
             for i in span.indices {
